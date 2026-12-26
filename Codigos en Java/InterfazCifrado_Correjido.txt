@@ -1,0 +1,229 @@
+//librerias
+//Ricardo Muñoz Herandez 
+import javax.swing.*;
+import javax.swing.border.EmptyBorder;
+import javax.swing.border.TitledBorder;
+
+import java.awt.*;
+import java.io.File;
+import java.io.IOException;
+import javax.imageio.ImageIO;
+
+//VERSION CORREJIDA
+public class Interfaz {//inicio
+
+	public static void mostrarInterfaz() {
+	    // Crear la ventana principal
+	    JFrame frame = new JFrame("🔓 Sistema de Cifrado ASCII 🔐 ");
+	    frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+	    frame.setSize(800, 700);
+	    frame.setLayout(new BorderLayout());
+	    frame.setResizable(false);
+
+	    // Agregar el ícono a la ventana
+	    try {
+	        Image icono = ImageIO.read(new File("C:\\Users\\Ricardo2004\\OneDrive\\Documentos\\NetBeansProjects\\AdminRedes\\src\\main\\java\\img\\iconoapp.png"));
+	        frame.setIconImage(icono); // Establecer el ícono de la ventana
+	    } catch (IOException e) {
+	        e.printStackTrace();
+	        System.out.println("Error al cargar el ícono.");
+	    }
+
+	    // Panel Superior con Título
+	    JLabel titulo = new JLabel("🔓 Cifrado y Descifrado con ASCII 🔐");
+	    titulo.setFont(new Font("Verdana", Font.BOLD, 30));
+	    titulo.setForeground(Color.WHITE);
+	    JPanel panelTitulo = new JPanel();
+	    panelTitulo.setBackground(new Color(41, 128, 185));
+	    panelTitulo.setBorder(new EmptyBorder(15, 0, 15, 0));
+	    panelTitulo.add(titulo);
+	    frame.add(panelTitulo, BorderLayout.NORTH);
+
+	    // Crear el JTabbedPane para separar las secciones
+	    JTabbedPane pestañas = new JTabbedPane();
+
+	    // Panel de Cifrado
+	    JPanel panelCifrado = new JPanel(new GridBagLayout());
+	    panelCifrado.setBackground(new Color(52, 73, 94));
+	    TitledBorder bordeCifrado = BorderFactory.createTitledBorder("🔐 Cifrar Mensaje");
+	    bordeCifrado.setTitleColor(Color.WHITE);
+	    panelCifrado.setBorder(bordeCifrado);
+
+	    // Sección de Descifrado
+	    JPanel panelDescifrado = new JPanel(new GridBagLayout());
+	    panelDescifrado.setBackground(new Color(52, 73, 94));
+	    TitledBorder bordeDescifrado = BorderFactory.createTitledBorder("🔓 Descifrar Mensaje");
+	    bordeDescifrado.setTitleColor(Color.WHITE);
+	    panelDescifrado.setBorder(bordeDescifrado);
+
+	    // Agregar secciones al JTabbedPane
+	    pestañas.addTab("Cifrado", panelCifrado);
+	    pestañas.addTab("Descifrado", panelDescifrado);
+
+	    // Configurar restricciones de diseño
+	    GridBagConstraints gbc = new GridBagConstraints();
+	    gbc.insets = new Insets(10, 10, 10, 10);
+	    gbc.fill = GridBagConstraints.BOTH;
+	    gbc.gridx = 0;
+	    gbc.gridy = 0;
+
+	    // ===== SECCIÓN CIFRADO =====
+	    JLabel labelEntrada = new JLabel("Ingrese el texto a cifrar:");
+	    labelEntrada.setForeground(Color.WHITE);
+	    panelCifrado.add(labelEntrada, gbc);
+
+	    gbc.gridy++;
+	    JTextArea textoEntrada = new JTextArea(5, 20);
+	    textoEntrada.setLineWrap(true);
+	    textoEntrada.setWrapStyleWord(true);
+	    JScrollPane scrollEntrada = new JScrollPane(textoEntrada);
+	    scrollEntrada.setPreferredSize(new Dimension(400, 100));
+	    panelCifrado.add(scrollEntrada, gbc);
+
+	    gbc.gridy++;
+	    JLabel labelClaveCifrar = new JLabel("Clave Secreta (Texto):");
+	    labelClaveCifrar.setForeground(Color.WHITE);
+	    panelCifrado.add(labelClaveCifrar, gbc);
+
+	    gbc.gridy++;
+	    JPasswordField campoClaveCifrar = new JPasswordField(10);
+	    bloquearCopiado(campoClaveCifrar);
+	    panelCifrado.add(campoClaveCifrar, gbc);
+
+	    gbc.gridy++;
+	    JButton botonCifrar = new JButton("🔐 Cifrar");
+	    panelCifrado.add(botonCifrar, gbc);
+
+	    gbc.gridy++;
+	    JLabel labelCifrado = new JLabel("Texto Cifrado:");
+	    labelCifrado.setForeground(Color.WHITE);
+	    panelCifrado.add(labelCifrado, gbc);
+
+	    gbc.gridy++;
+	    JTextArea textoCifrado = new JTextArea(5, 20);
+	    textoCifrado.setEditable(false);
+	    textoCifrado.setLineWrap(true);
+	    textoCifrado.setWrapStyleWord(true);
+	    JScrollPane scrollCifrado = new JScrollPane(textoCifrado);
+	    scrollCifrado.setPreferredSize(new  Dimension(600, 150));
+	    panelCifrado.add(scrollCifrado, gbc);
+
+	    // ===== SECCIÓN DESCIFRADO =====
+	    gbc.gridy = 0;
+	    JLabel labelTextoDescifrado = new JLabel("Ingrese el texto cifrado:");
+	    labelTextoDescifrado.setForeground(Color.WHITE);
+	    panelDescifrado.add(labelTextoDescifrado, gbc);
+
+	    gbc.gridy++;
+	    JTextArea textoParaDescifrar = new JTextArea(5, 20);
+	    textoParaDescifrar.setLineWrap(true);
+	    textoParaDescifrar.setWrapStyleWord(true);
+	    JScrollPane scrollDescifrar = new JScrollPane(textoParaDescifrar);
+	    scrollDescifrar.setPreferredSize(new Dimension(400, 100));
+	    panelDescifrado.add(scrollDescifrar, gbc);
+
+	    gbc.gridy++;
+	    JLabel labelClaveDescifrar = new JLabel("Clave Secreta (Texto):");
+	    labelClaveDescifrar.setForeground(Color.WHITE);
+	    panelDescifrado.add(labelClaveDescifrar, gbc);
+
+	    gbc.gridy++;
+	    JPasswordField campoClaveDescifrar = new JPasswordField(10);
+	    bloquearCopiado(campoClaveDescifrar);
+	    panelDescifrado.add(campoClaveDescifrar, gbc);
+
+	    gbc.gridy++;
+	    JButton botonDescifrar = new JButton("🔓 Descifrar");
+	    panelDescifrado.add(botonDescifrar, gbc);
+
+	    gbc.gridy++;
+	    JLabel labelTextoOriginal = new JLabel("Texto Descifrado:");
+	    labelTextoOriginal.setForeground(Color.WHITE);
+	    panelDescifrado.add(labelTextoOriginal, gbc);
+
+	    gbc.gridy++;
+	    JTextArea textoDescifrado = new JTextArea(5, 20);
+	    textoDescifrado.setEditable(false);
+	    textoDescifrado.setLineWrap(true);
+	    textoDescifrado.setWrapStyleWord(true);
+	    JScrollPane scrollOriginal = new JScrollPane(textoDescifrado);
+	    scrollOriginal.setPreferredSize(new Dimension(600, 150));
+	    panelDescifrado.add(scrollOriginal, gbc);
+
+	    // === ACCIONES DE LOS BOTONES ===
+	    // Evento para el botón cifrar
+	    botonCifrar.addActionListener(e -> {
+	        String texto = textoEntrada.getText().trim();
+	        String claveTexto = campoClaveCifrar.getText().trim();
+	        if (texto.isEmpty() || claveTexto.isEmpty()) {
+	            JOptionPane.showMessageDialog(frame, "Debe ingresar texto y clave.", "Error", JOptionPane.ERROR_MESSAGE);
+	            return;
+	        }
+	        if (!claveValida(claveTexto)) {
+	            JOptionPane.showMessageDialog(frame,
+	                    "La clave debe tener al menos 6 caracteres, una mayúscula, una minúscula, un número y un símbolo especial.",
+	                    "Clave no válida",
+	                    JOptionPane.WARNING_MESSAGE);
+	            return;
+	        }
+
+	        try {
+	            String textoCifradoResult = CifradoTexto.cifrarTexto(texto, claveTexto);
+	            textoCifrado.setText(textoCifradoResult);
+	        } catch (Exception ex) {
+	            JOptionPane.showMessageDialog(frame, "Error al cifrar: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+	        }
+	    });
+
+	    // Evento para el botón descifrar
+	    botonDescifrar.addActionListener(e -> {
+	        String texto = textoParaDescifrar.getText().trim();
+	        String claveTexto = campoClaveDescifrar.getText().trim();
+	        if (texto.isEmpty() || claveTexto.isEmpty()) {
+	            JOptionPane.showMessageDialog(frame, "Debe ingresar texto y clave.", "Error", JOptionPane.ERROR_MESSAGE);
+	            return;
+	        }
+	        if (!claveValida(claveTexto)) {
+	            JOptionPane.showMessageDialog(frame,
+	                    "La clave debe tener al menos 6 caracteres, una mayúscula, una minúscula, un número y un símbolo especial.",
+	                    "Clave no válida",
+	                    JOptionPane.WARNING_MESSAGE);
+	            return;
+	        }
+
+	        try {
+	            String textoDescifradoResult = DescifradoTexto.descifrarTexto(texto, claveTexto);
+	            textoDescifrado.setText(textoDescifradoResult);
+	        } catch (Exception ex) {
+	            JOptionPane.showMessageDialog(frame, "Error al descifrar: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+	        }
+	    });
+
+	    // Agregar el JTabbedPane a la interfaz
+	    frame.add(pestañas, BorderLayout.CENTER);
+
+	    // Interfaz mostrada
+	    frame.setLocationRelativeTo(null);
+	    frame.setVisible(true);
+	}
+	  // Método para evitar copiar texto
+
+    private static void bloquearCopiado(JPasswordField campo) {
+        campo.setTransferHandler(null); // Quita copiar/pegar
+        campo.addKeyListener(new java.awt.event.KeyAdapter() {
+            @Override
+            public void keyPressed(java.awt.event.KeyEvent e) {
+                if ((e.getKeyCode() == java.awt.event.KeyEvent.VK_C) && ((e.getModifiersEx() & java.awt.event.KeyEvent.CTRL_DOWN_MASK) != 0)) {
+                    e.consume(); // Bloquea Ctrl+C
+                }
+            }
+        });
+    }
+	   //condiciona de contraseña 
+    private static boolean claveValida(String clave) {
+        // Mínimo 6 caracteres, al menos una mayúscula, una minúscula, un número y un carácter especial
+        return clave.matches("^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&#+=\\-_.])[A-Za-z\\d@$!%*?&#+=\\-_.]{6,}$");
+    }
+ 
+
+}
